@@ -1,0 +1,54 @@
+<main class="app">
+  <aside class="side">
+    <section>
+      <h1>Where do buses lose time?</h1>
+      <p class="lead">Each line is a stretch of road that buses use. <b>Color</b> shows how badly buses are held up there
+        in the hours you pick. <b>Thickness</b> shows how many buses pass. Thick, dark red lines are the real problem:
+        many buses, all crawling.</p>
+      <p class="takeaway" id="takeaway"></p>
+    </section>
+    <section>
+      <h2><span class="step">1</span>Pick the hours</h2>
+      <div id="timeline"></div>
+      <p class="small">Each bar is one hour of a weekday. Its height is the bus-hours lost in the whole city. Click an hour, or drag across several.</p>
+      <div class="chips" id="presets"></div>
+    </section>
+    <section>
+      <h2><span class="step">2</span>Pick what the color shows</h2>
+      <div class="seg" id="mode"></div>
+      <p class="note" id="mode_note"></p>
+    </section>
+    <section>
+      <h2>The whole city, <em id="when"></em></h2>
+      <div class="kpis" id="kpis"></div>
+    </section>
+    <section>
+      <h2>The 10 streets that lose the most bus time</h2>
+      <ol class="rank" id="streets"></ol>
+      <p class="small" style="margin-top:8px">A street here is one street name in one direction of travel. Click a street to see its day.</p>
+    </section>
+    <section>
+      <details class="method">
+        <summary>How are these numbers made?</summary>
+        <ul>
+          <li><b>Speed.</b> The Tel Aviv-Yafo municipality publishes the average weekday speed of buses on each stretch
+            of road, for each hour from 06:00 to 21:00. This site uses {{month}}.</li>
+          <li><b>Fastest hour.</b> For each stretch, the hour of the day with the highest speed. It shows what the road
+            can do when it is free. For most roads it is 06:00.</li>
+          <li><b>Extra time per bus.</b> The time a bus needs to cross the stretch in the hours you pick, minus the time
+            it needs at the fastest hour.</li>
+          <li><b>Time lost.</b> Extra time per bus, multiplied by the number of buses scheduled to pass in those hours.
+            The schedule is the national timetable for {{day}}. 100 buses that each lose 3 minutes lose 300 bus-minutes, which is 5 bus-hours.</li>
+          <li><b>Color in "Time lost".</b> It counts the loss on each 100 m of road, so that long and short stretches compare fairly.</li>
+          <li><b>Limits.</b> The count is scheduled buses, not buses that really ran, and it does not know how many
+            passengers were on board. A bus-hour lost with 60 passengers costs more than one with 5.</li>
+        </ul>
+      </details>
+    </section>
+  </aside>
+  <div class="mapwrap">
+    <div id="map" class="map"></div>
+    <div class="card legend" id="legend"></div>
+    <div class="card detail" id="detail" hidden></div>
+  </div>
+</main>

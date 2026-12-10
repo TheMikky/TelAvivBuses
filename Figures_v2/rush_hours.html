@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hour by hour · Tel Aviv bus speeds</title><meta name="description" content="The 30 Tel Aviv streets where buses lose the most time, hour by hour through a weekday."><meta property="og:type" content="website"><meta property="og:site_name" content="Tel Aviv bus speeds"><meta property="og:title" content="Hour by hour · Tel Aviv bus speeds"><meta property="og:description" content="The 30 Tel Aviv streets where buses lose the most time, hour by hour through a weekday."><meta property="og:url" content="https://themikky.github.io/TelAvivBuses/rush_hours.html"><meta property="og:image" content="https://themikky.github.io/TelAvivBuses/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Map of Tel Aviv bus roads colored by time lost at 16:00, the worst hour"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2316150f%22/%3E%3Cpath%20d%3D%22M6%2024l8-9%205%204%207-11%22%20fill%3D%22none%22%20stroke%3D%22%23f29b38%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/maplibre-gl.css?v=e6e97fa50c"><link rel="stylesheet" href="assets/site.css?v=7b6348a014"></head>
+<body class="rush_hours">
+<header class="top"><a class="brand" href="index.html">Tel Aviv bus speeds <small>weekdays, September 2026</small></a><nav><a href="index.html">Overview</a><a href="delay_map.html">Where time is lost</a><a href="road_types.html">Slow road or traffic jam?</a><a href="rush_hours.html" class=on>Hour by hour</a><a href="trip_planner.html">When should I leave?</a></nav></header>
+<main class="wide">
+  <div class="intro">
+    <h1>When does each street jam?</h1>
+    <p class="lead">The 30 streets where buses lose the most time, hour by hour. Read a <b>row</b> from left to right to
+      follow one street through a weekday. Read a <b>column</b> from top to bottom to see which streets are in trouble at
+      that hour. Point at a row to see where the street is.</p>
+    <p class="takeaway" id="takeaway"></p>
+  </div>
+  <div>
+    <div class="toolbar">
+      <span><label>Each cell shows</label><span class="seg" id="mode"></span></span>
+      <span><label>Order of the streets</label><span class="seg" id="order"></span></span>
+    </div>
+    <div class="heat">
+      <table id="heat"></table>
+      <div class="scale" id="scale"></div>
+    </div>
+    <p class="small" style="margin-top:10px;max-width:780px">A street here is one street name in one direction of travel, so a street can
+      appear twice. Each column is one hour of a weekday, September 2026: 08 means 08:00 to 09:00. Time lost counts the extra
+      minutes of every scheduled bus, against the street's own fastest hour. The schedule is the timetable of Tuesday 15 December 2026.</p>
+  </div>
+  <aside class="sidecard">
+    <div class="minimap"><div id="map" class="map"></div></div>
+    <div class="info" id="info"></div>
+  </aside>
+</main>
+
+<div id="tip" class="tip" hidden></div>
+<script src="assets/maplibre-gl.js?v=8d00c7860a"></script><script src="assets/data.js?v=bbe8ae9af7"></script><script src="assets/common.js?v=0e68f9d739"></script><script src="assets/rush_hours.js?v=ab613b41b9"></script>
+</body></html>

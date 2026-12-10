@@ -1,0 +1,48 @@
+<main class="app">
+  <aside class="side">
+    <section>
+      <h1>When should I leave?</h1>
+      <p class="lead">Pick two points along a bus route. From the bus speeds measured on each stretch of road, this page
+        works out how long the ride takes for every departure hour of a weekday.</p>
+      <p class="takeaway" id="takeaway"></p>
+    </section>
+    <section>
+      <h2><span class="step">1</span>Set your trip on the map</h2>
+      <div class="pins">
+        <div class="pin-row"><span class="pin">A</span><span id="a_text"></span></div>
+        <div class="pin-row"><span class="pin b">B</span><span id="b_text"></span></div>
+      </div>
+      <p class="small" style="margin-top:8px">Click the map for A, then for B. Drag a pin to move it. Or try an example:</p>
+      <div class="chips" id="trips" style="margin-top:6px"></div>
+    </section>
+    <section id="result"></section>
+    <section id="lines_box" hidden>
+      <h2><span class="step">2</span>Bus lines that make this trip</h2>
+      <div class="options" id="options"></div>
+      <p class="small" id="too_little" style="margin-top:8px"></p>
+    </section>
+    <section>
+      <details class="method">
+        <summary>How is the ride time worked out?</summary>
+        <ul>
+          <li><b>Which lines.</b> A line makes the trip when its route passes within 150 m of A and, later on, within 150 m of B.</li>
+          <li><b>Ride time.</b> The route between A and B is cut into 10 m steps. Each step takes the time given by the
+            average bus speed measured on that stretch of road in that hour ({{month}}). The clock moves on during the
+            ride: a ride that starts at 07:50 uses the 08:00 speeds after ten minutes.</li>
+          <li><b>Lines are compared separately.</b> Two lines can take different roads between the same two points. Lines
+            whose ride times differ by less than half a minute at every hour are shown as one result.</li>
+          <li><b>Measured share.</b> Some parts of a route have no speed data. A gap of up to 100 m, usually a junction,
+            takes the speed of the stretch before it. A longer gap takes the average speed of the rest of the trip.
+            Under 95% measured the result is marked "rough". Under 85% it is not shown.</li>
+          <li><b>Not included.</b> Waiting at the stop and walking. The speeds are averages over a month, so one day can
+            differ. The routes come from the timetable that includes {{day}}.</li>
+        </ul>
+      </details>
+    </section>
+  </aside>
+  <div class="mapwrap">
+    <div id="map" class="map"></div>
+    <div class="card legend" id="legend"></div>
+    <div class="card hint" id="hint"></div>
+  </div>
+</main>

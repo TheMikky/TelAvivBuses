@@ -1,0 +1,74 @@
+/* Story video page (video.js): a 1080 x 1350 frame, a header card at the top and a chart card at the bottom. */
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { background: var(--plane); font-family: Inter, system-ui, sans-serif; color: var(--ink); }
+#map { position: absolute; inset: 0; }
+#gfx, #txt { position: absolute; inset: 0; pointer-events: none; }
+body.layer-map #gfx, body.layer-map #txt { display: none; }
+body.layer-over { background: transparent; }
+body.layer-over #map { visibility: hidden; }
+body.notext #txt { display: none; }
+
+#scrim { position: absolute; inset: 0; background: var(--ink); opacity: 0; }
+#head { position: absolute; left: 40px; right: 40px; top: 0; transform-origin: 50% 0; background: rgba(255, 255, 255, .97);
+  border-radius: 24px; padding: 28px 38px 30px; box-shadow: 0 2px 4px rgba(22, 21, 15, .08), 0 16px 44px rgba(22, 21, 15, .2); }
+#kicker { font: 650 22px/1.3 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+#title { font: 800 54px/1.08 Inter, sans-serif; letter-spacing: -.022em; margin-top: 10px; }
+#caption { font: 450 29px/1.34 Inter, sans-serif; color: var(--ink2); margin-top: 16px; }
+#caption b { color: var(--ink); font-weight: 700; }
+
+#panel { position: absolute; left: 40px; right: 40px; bottom: 46px; background: rgba(255, 255, 255, .97); border-radius: 24px;
+  padding: 24px 34px 24px; box-shadow: 0 2px 4px rgba(22, 21, 15, .08), 0 16px 44px rgba(22, 21, 15, .2); }
+.ptitle { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font: 650 24px/1.3 Inter, sans-serif; }
+.ptitle small { font-weight: 450; color: var(--muted); }
+.ptitle .clock { font: 800 46px/1 Inter, sans-serif; letter-spacing: -.02em; color: var(--ink); }
+#chart { margin-top: 14px; }
+#panel svg.chart text { font: 11px Inter, sans-serif; }
+#panel svg.chart text.strong { fill: var(--ink); font-weight: 650; }
+#panel svg.chart .ref { stroke: var(--ink); stroke-dasharray: 3 2; }
+.vlegend { margin-top: 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; font: 450 21px/1.3 Inter, sans-serif; color: var(--ink2); }
+.vlegend b { color: var(--ink); font-weight: 650; }
+.vsw { display: inline-flex; gap: 3px; }
+.vsw i { width: 36px; height: 16px; border-radius: 3px; }
+.vends { color: var(--muted); }
+.vchip { display: inline-flex; align-items: center; gap: 8px; }
+.vchip i { width: 20px; height: 20px; border-radius: 5px; }
+.hbar { display: grid; grid-template-columns: 340px 1fr 96px; align-items: center; gap: 16px; margin-top: 16px; font: 500 23px/1.2 Inter, sans-serif; }
+.hbar .track { height: 30px; background: var(--wash); border-radius: 6px; overflow: hidden; }
+.hbar .track i { display: block; height: 100%; border-radius: 6px; }
+.hbar b { font: 800 30px/1 Inter, sans-serif; text-align: right; }
+.pair { display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 10px; margin-top: 10px; font: 600 23px/1.2 Inter, sans-serif; }
+.pair .hbar { grid-template-columns: 0 1fr 80px; gap: 0 12px; margin-top: 6px; }
+.pair .hbar .track { height: 22px; }
+.pair .hbar b { font-size: 24px; }
+.src { margin-top: 10px; font: 450 21px/1.4 Inter, sans-serif; color: var(--ink2); }
+
+.label { position: absolute; transform: translate(-50%, calc(-100% - 30px)); background: var(--ink); color: #fff; white-space: nowrap;
+  font: 700 26px/1 Inter, sans-serif; padding: 11px 16px; border-radius: 11px; box-shadow: 0 6px 18px rgba(22, 21, 15, .3); }
+.label::after { content: ''; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);
+  border: 9px solid transparent; border-top-color: var(--ink); border-bottom: 0; }
+.ping { position: absolute; width: 0; height: 0; }
+.ping i { position: absolute; left: 0; top: 0; border-radius: 50%; transform: translate(-50%, -50%); }
+.ping .dot { width: 18px; height: 18px; background: var(--ink); box-shadow: 0 0 0 4px #fff; }
+.ping .ring { border: 5px solid var(--ink); }
+.pinv { position: absolute; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff;
+  font: 800 24px/46px Inter, sans-serif; text-align: center; box-shadow: 0 0 0 4px #fff, 0 4px 12px rgba(0, 0, 0, .35); }
+.pinv.b { background: var(--accent); }
+.attr { position: absolute; right: 46px; bottom: 14px; font: 15px/1 Inter, sans-serif; color: var(--muted); }
+/* A row of one cell per month (strip in video.js): quiet, so that it reads as a footnote to the chart above it. */
+.mstrip { margin-top: 16px; }
+.mhead { font: 500 20px/1.3 Inter, sans-serif; color: var(--muted); }
+.mhead small { font-size: 18px; }
+.mcells { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 7px; }
+.mcells div { background: var(--wash); border-radius: 8px; padding: 6px 0 8px; text-align: center; }
+.mcells span { display: block; font: 500 17px/1.2 Inter, sans-serif; color: var(--muted); }
+.mcells b { display: block; font: 700 25px/1.2 Inter, sans-serif; color: var(--ink); }
+.mstrip .spark { display: flex; align-items: flex-end; gap: 4px; height: 62px; margin-top: 8px; }
+.spark i { flex: 1; min-height: 2px; border-radius: 3px 3px 0 0; }
+.spark i.gap { background: transparent; }
+.sparkx { display: flex; justify-content: space-between; margin-top: 5px; font: 500 17px/1.2 Inter, sans-serif; color: var(--muted); }
+.sparkx span:nth-child(2) { color: var(--ink); font-weight: 650; }
+.mhead.sub { margin-top: 14px; }
+.chgs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.chg { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: baseline; font: 500 20px/1.55 Inter, sans-serif; }
+.chg b { font-weight: 650; }
+.chg em { font-style: normal; font-weight: 700; min-width: 54px; text-align: right; }

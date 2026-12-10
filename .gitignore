@@ -1,0 +1,10 @@
+# Not published: the raw data, the videos and their frames, and old versions of the site and the code
+Data/
+Data.zip
+Video/
+Video.zip
+Figures/
+/*.html
+Code/backup_*/
+Code/old_plotly/
+__pycache__/

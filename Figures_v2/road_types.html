@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow road or traffic jam? · Tel Aviv bus speeds</title><meta name="description" content="Is a Tel Aviv bus road slow all day, or only at rush hour? Every stretch of road sorted into four types."><meta property="og:type" content="website"><meta property="og:site_name" content="Tel Aviv bus speeds"><meta property="og:title" content="Slow road or traffic jam? · Tel Aviv bus speeds"><meta property="og:description" content="Is a Tel Aviv bus road slow all day, or only at rush hour? Every stretch of road sorted into four types."><meta property="og:url" content="https://themikky.github.io/TelAvivBuses/road_types.html"><meta property="og:image" content="https://themikky.github.io/TelAvivBuses/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Map of Tel Aviv bus roads colored by time lost at 16:00, the worst hour"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2316150f%22/%3E%3Cpath%20d%3D%22M6%2024l8-9%205%204%207-11%22%20fill%3D%22none%22%20stroke%3D%22%23f29b38%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/maplibre-gl.css?v=e6e97fa50c"><link rel="stylesheet" href="assets/site.css?v=7b6348a014"></head>
+<body class="road_types">
+<header class="top"><a class="brand" href="index.html">Tel Aviv bus speeds <small>weekdays, September 2026</small></a><nav><a href="index.html">Overview</a><a href="delay_map.html">Where time is lost</a><a href="road_types.html" class=on>Slow road or traffic jam?</a><a href="rush_hours.html">Hour by hour</a><a href="trip_planner.html">When should I leave?</a></nav></header>
+<main class="app">
+  <aside class="side">
+    <section>
+      <h1>Slow road, or traffic jam?</h1>
+      <p class="lead">A bus can be slow for two different reasons, and each needs a different fix. Some roads are slow
+        <b>all day</b>, even when they are empty. Other roads are fine when free and <b>collapse at rush hour</b>.
+        This page sorts every stretch of road into one of four types.</p>
+      <p class="takeaway" id="takeaway"></p>
+    </section>
+    <section>
+      <h2>The four types</h2>
+      <div class="groups" id="groups"></div>
+      <p class="small" style="margin-top:8px">Click a type to show only that type. Click it again to show all.</p>
+    </section>
+    <section>
+      <details class="method">
+        <summary>How are the types decided?</summary>
+        <ul>
+          <li><b>Fastest and slowest hour.</b> For each stretch, the hours between 06:00 and 21:00 with the highest and the
+            lowest average weekday bus speed, September 2026.</li>
+          <li><b>Always slow.</b> The fastest hour is under 15 km/h, about the speed of an easy bicycle ride.</li>
+          <li><b>Jams at rush hour.</b> The slowest hour is under 50% of the fastest hour.</li>
+          <li><b>Why this page exists.</b> The "Where time is lost" map compares each road with its own fastest hour. A road
+            that is always slow loses little by that measure, so it hides there. This page shows it.</li>
+          <li><b>Limits.</b> The two cut-offs are choices, not laws. A road just above 15 km/h is not healthy. Measured
+            speeds under 2 km/h count as missing.</li>
+        </ul>
+      </details>
+    </section>
+  </aside>
+  <div class="mapwrap">
+    <div id="map" class="map"></div>
+    <div class="card legend" id="legend"></div>
+    <div class="card scattercard">
+      <h3>Every stretch of road as one dot</h3>
+      <p class="note" style="margin:4px 0 6px">Further <b>left</b>: slower even at its best hour. Further <b>down</b>: loses more of
+        its speed at its worst hour. Bigger dots carry more buses. Click a dot to find it on the map.</p>
+      <div id="scatter" class="scatter"></div>
+    </div>
+  </div>
+</main>
+
+<div id="tip" class="tip" hidden></div>
+<script src="assets/maplibre-gl.js?v=8d00c7860a"></script><script src="assets/data.js?v=bbe8ae9af7"></script><script src="assets/common.js?v=0e68f9d739"></script><script src="assets/road_types.js?v=0fa81fcd0b"></script>
+</body></html>

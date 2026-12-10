@@ -1,0 +1,26 @@
+<main class="wide">
+  <div class="intro">
+    <h1>When does each street jam?</h1>
+    <p class="lead">The 30 streets where buses lose the most time, hour by hour. Read a <b>row</b> from left to right to
+      follow one street through a weekday. Read a <b>column</b> from top to bottom to see which streets are in trouble at
+      that hour. Point at a row to see where the street is.</p>
+    <p class="takeaway" id="takeaway"></p>
+  </div>
+  <div>
+    <div class="toolbar">
+      <span><label>Each cell shows</label><span class="seg" id="mode"></span></span>
+      <span><label>Order of the streets</label><span class="seg" id="order"></span></span>
+    </div>
+    <div class="heat">
+      <table id="heat"></table>
+      <div class="scale" id="scale"></div>
+    </div>
+    <p class="small" style="margin-top:10px;max-width:780px">A street here is one street name in one direction of travel, so a street can
+      appear twice. Each column is one hour of a weekday, {{month}}: 08 means 08:00 to 09:00. Time lost counts the extra
+      minutes of every scheduled bus, against the street's own fastest hour. The schedule is the timetable of {{day}}.</p>
+  </div>
+  <aside class="sidecard">
+    <div class="minimap"><div id="map" class="map"></div></div>
+    <div class="info" id="info"></div>
+  </aside>
+</main>

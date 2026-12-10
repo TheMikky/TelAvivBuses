@@ -1,0 +1,41 @@
+<main class="app">
+  <aside class="side">
+    <section>
+      <h1>Slow road, or traffic jam?</h1>
+      <p class="lead">A bus can be slow for two different reasons, and each needs a different fix. Some roads are slow
+        <b>all day</b>, even when they are empty. Other roads are fine when free and <b>collapse at rush hour</b>.
+        This page sorts every stretch of road into one of four types.</p>
+      <p class="takeaway" id="takeaway"></p>
+    </section>
+    <section>
+      <h2>The four types</h2>
+      <div class="groups" id="groups"></div>
+      <p class="small" style="margin-top:8px">Click a type to show only that type. Click it again to show all.</p>
+    </section>
+    <section>
+      <details class="method">
+        <summary>How are the types decided?</summary>
+        <ul>
+          <li><b>Fastest and slowest hour.</b> For each stretch, the hours between 06:00 and 21:00 with the highest and the
+            lowest average weekday bus speed, {{month}}.</li>
+          <li><b>Always slow.</b> The fastest hour is under 15 km/h, about the speed of an easy bicycle ride.</li>
+          <li><b>Jams at rush hour.</b> The slowest hour is under 50% of the fastest hour.</li>
+          <li><b>Why this page exists.</b> The "Where time is lost" map compares each road with its own fastest hour. A road
+            that is always slow loses little by that measure, so it hides there. This page shows it.</li>
+          <li><b>Limits.</b> The two cut-offs are choices, not laws. A road just above 15 km/h is not healthy. Measured
+            speeds under 2 km/h count as missing.</li>
+        </ul>
+      </details>
+    </section>
+  </aside>
+  <div class="mapwrap">
+    <div id="map" class="map"></div>
+    <div class="card legend" id="legend"></div>
+    <div class="card scattercard">
+      <h3>Every stretch of road as one dot</h3>
+      <p class="note" style="margin:4px 0 6px">Further <b>left</b>: slower even at its best hour. Further <b>down</b>: loses more of
+        its speed at its worst hour. Bigger dots carry more buses. Click a dot to find it on the map.</p>
+      <div id="scatter" class="scatter"></div>
+    </div>
+  </div>
+</main>

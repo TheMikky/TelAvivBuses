@@ -1,0 +1,75 @@
+<main class="page">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Tel Aviv-Yafo · weekdays · {{month}}</div>
+      <h1 id="headline"></h1>
+      <p class="sub" id="subline"></p>
+      <p class="lead">A bus-hour is one bus held up for one hour. <span id="h_like"></span> That is how much longer the
+        scheduled buses take, compared with the same roads at their fastest hour of the day. This site shows <b>where</b> that time is lost, <b>when</b>, and <b>what kind of problem</b>
+        it is. It uses the municipality's own measurements of bus speed on <span id="h_n"></span> stretches of road,
+        and the national bus timetable.</p>
+      <div class="ctas">
+        <a class="btn primary" href="trip_planner.html">When should I leave? →</a>
+        <a class="btn" href="delay_map.html">See where time is lost</a>
+      </div>
+      <div class="bignum" id="bignum"></div>
+    </div>
+    <div class="heromap">
+      <div id="map" class="map"></div>
+      <div class="tag" id="maptag"></div>
+      <a class="btn open" href="delay_map.html">Open the map →</a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>When is it worst?</h2>
+    <p class="lead" id="when_lead"></p>
+    <div class="two">
+      <div class="panel"><h3>Bus time lost, hour by hour</h3>
+        <div class="cap">Bus-hours lost in the whole city, in each hour of a weekday</div><div id="c_lost"></div></div>
+      <div class="panel"><h3>Average bus speed, hour by hour</h3>
+        <div class="cap">km/h, averaged over every kilometre that buses drive. Colors as on the Speed map</div><div id="c_speed"></div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Where is it worst?</h2>
+    <p class="lead" id="where_lead"></p>
+    <div class="panel" style="margin-top:18px">
+      <h3>The 10 streets that lose the most bus time</h3>
+      <div class="cap">Bus-hours lost per weekday, 06:00 to 21:00. A street is one street name in one direction of travel. Click a street to open it on the map.</div>
+      <ol class="rank" id="streets" style="columns:2;column-gap:44px"></ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Four ways to look at it</h2>
+    <div class="tools">
+      <a class="tool" href="delay_map.html"><div class="num">Map</div><div class="q">Where do buses lose time?</div>
+        <p>Pick any hours of the day and see which roads hold buses up, how many buses are stuck there, and which streets cost the most.</p><div class="go">Open the map →</div></a>
+      <a class="tool" href="road_types.html"><div class="num">Diagnosis</div><div class="q">Slow road, or traffic jam?</div>
+        <p>Some roads are slow all day. Others collapse only at rush hour. The two need different fixes, so this page tells them apart.</p><div class="go">See the road types →</div></a>
+      <a class="tool" href="rush_hours.html"><div class="num">Timeline</div><div class="q">When does each street jam?</div>
+        <p>The 30 worst streets, hour by hour. See at a glance which ones jam in the morning, in the afternoon, or all day.</p><div class="go">See the hours →</div></a>
+      <a class="tool" href="trip_planner.html"><div class="num">For your own trip</div><div class="q">When should I leave?</div>
+        <p>Click a start and an end. Get the ride time for every departure hour, and the hours to avoid.</p><div class="go">Plan a trip →</div></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>How the numbers are made</h2>
+    <p class="lead">Three steps, with one real stretch of road as the example.</p>
+    <div class="steps" id="steps"></div>
+    <ul class="caveats">
+      <li><b>Scheduled buses, not counted buses.</b> The number of buses comes from the national timetable for {{day}}. The speeds are
+        from {{month}}. About {{noTrips}}% of the bus routes that the speed data lists have no trip on that day, and they count as zero buses.</li>
+      <li><b>No passengers.</b> A bus-hour lost by a full bus costs more than one lost by an empty bus. This data cannot tell them apart.</li>
+      <li><b>The fastest hour is not an empty road.</b> Buses still stop for passengers and signals at 06:00. The time lost is what comes on
+        top of that. It includes traffic, and also longer stops when more people get on.</li>
+      <li><b>One month, weekdays, 06:00 to 21:00.</b> Months cannot be combined, because the municipality's codes for the two directions of a road change from month to month.</li>
+    </ul>
+  </section>
+
+  <footer class="src">Bus speeds: Tel Aviv-Yafo Municipality open data, average weekday bus speed per road segment and hour, {{month}}.
+    Timetable and routes: Israel Ministry of Transport, GTFS feed. Background map: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap.</footer>
+</main>
